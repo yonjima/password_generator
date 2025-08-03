@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パスワード生成ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 パスワード生成ツール</h1>
+        
+        <div class="settings">
+            <h2>設定</h2>
+            
+            <div class="character-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeNumbers" checked>
+                    <span class="checkmark"></span>
+                    数字を含める (0-9)
+                </label>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeLowercase" checked>
+                    <span class="checkmark"></span>
+                    小文字アルファベットを含める (a-z)
+                </label>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeUppercase" checked>
+                    <span class="checkmark"></span>
+                    大文字アルファベットを含める (A-Z)
+                </label>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeSymbols">
+                    <span class="checkmark"></span>
+                    記号を含める (!@#$%^&*()_+-=[]{}|;:,.<>?)
+                </label>
+            </div>
+            
+            <div class="length-setting">
+                <label for="passwordLength">文字数: <span id="lengthValue">12</span></label>
+                <input type="range" id="passwordLength" min="4" max="128" value="12" class="slider">
+                <div class="length-labels">
+                    <span>4</span>
+                    <span>128</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="output">
+            <h2>生成されたパスワード</h2>
+            <div class="password-container">
+                <input type="text" id="generatedPassword" readonly placeholder="パスワードがここに表示されます">
+                <button id="copyButton" type="button">📋 コピーする</button>
+            </div>
+            <div id="copyFeedback" class="feedback"></div>
+            <div id="warningMessage" class="warning"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
